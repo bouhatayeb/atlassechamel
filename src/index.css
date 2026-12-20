@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Amiri", "Traditional Arabic", Georgia, serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+
+  /* Light archival paper & deep lapis editorial palette */
+  --color-paper: #faf9f6;
+  --color-limestone: #f1eee7;
+  --color-surface: #ffffff;
+  --color-hairline: #e2ddd2;
+  --color-ink: #1a1816;
+  --color-ink-muted: #5a544c;
+  --color-ink-subtle: #766e64;
+  --color-lapis: #1b3b6f;
+  --color-lapis-hover: #142c54;
+  --color-bronze: #8c6239;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #faf9f6;
+    color: #1a1816;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark {
+    background-color: #0e131b;
+    color: #eef1f5;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(118, 110, 100, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(118, 110, 100, 0.45);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
+
+/* Editorial prose styling for deep encyclopedic Wikipedia chapters */
+.encyclopedia-prose p {
+  margin-bottom: 1.25rem;
+  line-height: 1.95;
+  font-size: 1.03rem;
+}
+
+.encyclopedia-prose h3,
+.encyclopedia-prose h4 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.45;
+}
+
+.encyclopedia-prose h3 {
+  font-size: 1.35rem;
+}
+
+.encyclopedia-prose h4 {
+  font-size: 1.125rem;
+}
+
+/* Smooth transitions honoring reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

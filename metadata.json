@@ -1,0 +1,6 @@
+{
+  "name": "الأطلس العالمي الشامل",
+  "description": "موسوعة جغرافية وحضارية عصرية تضم قارات العالم السبع وجميع دول العالم وأقاليمه مع خرائط تفاعلية ومقالات موسوعية دقيقة ومعمقة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
